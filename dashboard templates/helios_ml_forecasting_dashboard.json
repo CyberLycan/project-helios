@@ -1,0 +1,252 @@
+{
+  "title": "Helios ML Forecasting Dashboard",
+  "description": "Machine Learning Forecast Panels for Project Helios (Forecasting Metrics)",
+  "editable": true,
+  "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf31lodha18n4c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "targets": [
+        {
+          "expr": "forecast_rmse{dataset=\"ec2_metrics/system_performance_metrics\"}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf31lodha18n4c"
+          }
+        }
+      ],
+      "title": "RMSE by Model",
+      "type": "bargauge",
+      "pluginVersion": "12.2.1"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf31lodha18n4c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 6
+      },
+      "id": 2,
+      "targets": [
+        {
+          "expr": "forecast_mae{dataset=\"ec2_metrics/system_performance_metrics\"}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf31lodha18n4c"
+          }
+        }
+      ],
+      "title": "MAE by Model",
+      "type": "bargauge",
+      "pluginVersion": "12.2.1"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf31lodha18n4c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 12
+      },
+      "id": 3,
+      "targets": [
+        {
+          "expr": "forecast_r2{dataset=\"ec2_metrics/system_performance_metrics\"}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf31lodha18n4c"
+          }
+        }
+      ],
+      "title": "R\u00b2 Score by Model",
+      "type": "bargauge",
+      "pluginVersion": "12.2.1"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf31lodha18n4c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 24,
+        "y": 18
+      },
+      "id": 4,
+      "targets": [
+        {
+          "expr": "forecast_predicted_value{dataset=\"ec2_metrics/system_performance_metrics\", model=\"linear_regression\"}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf31lodha18n4c"
+          }
+        }
+      ],
+      "title": "Predicted Values Time Series",
+      "type": "timeseries",
+      "pluginVersion": "12.2.1"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf31lodha18n4c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 32,
+        "y": 24
+      },
+      "id": 5,
+      "targets": [
+        {
+          "expr": "forecast_actual_value{dataset=\"ec2_metrics/system_performance_metrics\", model=\"linear_regression\"}",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf31lodha18n4c"
+          }
+        }
+      ],
+      "title": "Actual vs Predicted Comparison",
+      "type": "timeseries",
+      "pluginVersion": "12.2.1"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf31lodha18n4c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 40,
+        "y": 30
+      },
+      "id": 6,
+      "targets": [
+        {
+          "expr": "rate(forecast_predictions_total{dataset=\"ec2_metrics/system_performance_metrics\"}[5m])",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf31lodha18n4c"
+          }
+        }
+      ],
+      "title": "Prediction Count",
+      "type": "timeseries",
+      "pluginVersion": "12.2.1"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cf31lodha18n4c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 48,
+        "y": 36
+      },
+      "id": 7,
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, rate(forecast_prediction_latency_seconds_bucket{dataset=\"ec2_metrics/system_performance_metrics\"}[5m]))",
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cf31lodha18n4c"
+          }
+        }
+      ],
+      "title": "Prediction Latency (95th Percentile)",
+      "type": "timeseries",
+      "pluginVersion": "12.2.1"
+    }
+  ],
+  "version": 1,
+  "schemaVersion": 36,
+  "refresh": "30s",
+  "timezone": "browser",
+  "uid": "helios-ml-forecasting",
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "datasource",
+          "uid": "grafana"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+global:
+  smtp_smarthost: 'smtp.gmail.com:587'
+  smtp_from: 'Helios Alert System <your_email@example.com>'
+  smtp_auth_username: '<SMTP_USERNAME>'
+  smtp_auth_password: '<SMTP_APP_PASSWORD>'
+
+
+route:
+  receiver: 'email-notifications'
+
+receivers:
+  - name: 'email-notifications'
+    email_configs:
+      - to: 'target_gmail'
+        send_resolved: true

@@ -1,0 +1,117 @@
+🚀 Helios – Startup & Verification Manual (MVP)
+
+────────────────────────────────────────────
+1. IDE & Environment Preparation
+────────────────────────────────────────────
+
+1. Open VS Code / Cursor.
+
+2. Open a PowerShell terminal.
+
+3. Navigate to the project root directory:
+   cd <PROJECT_ROOT>
+
+   Example:
+   cd E:\helios-local
+
+4. Activate the Python virtual environment (if not already active):
+   .\venv\Scripts\activate
+
+   NOTE:
+   - If you are already inside an activated environment, this step can be skipped.
+   - Do NOT run Docker commands inside the venv folder.
+
+────────────────────────────────────────────
+2. Start ML & Custom Exporters (Host)
+────────────────────────────────────────────
+
+5. Start the Prometheus ML Static Metrics Exporter:
+   python scripts/prometheus_exporter.py `
+     --port 8000 `
+     --models-dir models `
+     --update-interval 10
+
+6. Start the Integrated Prediction Service:
+   python scripts/integrated_prediction_service.py `
+     --dataset-folder ec2_metrics `
+     --dataset-file system_performance_metrics `
+     --model-type linear_regression `
+     --data-path datasets/ec2_metrics/system_performance_metrics.csv `
+     --models-dir models `
+     --exporter-port 8010 `
+     --update-interval 10
+
+   NOTE:
+   - These exporters expose metrics to Prometheus.
+   - Models and datasets are generated locally and not tracked in Git.
+
+────────────────────────────────────────────
+3. Infrastructure Services (Docker)
+────────────────────────────────────────────
+
+7. Open Docker Desktop and ensure it is running.
+
+8. Open a new terminal (PowerShell or Docker terminal).
+
+9. Navigate to the project root (NOT inside venv):
+   cd <PROJECT_ROOT>
+
+10. Start Prometheus and Grafana containers:
+    docker compose up -d
+
+────────────────────────────────────────────
+4. System Metrics Sources
+────────────────────────────────────────────
+
+11. Ensure Windows Exporter is running as a service.
+
+12. Ensure NVIDIA GPU Exporter is running (if GPU is available).
+
+13. Start HWiNFO64 and enable logging (for fan/thermal data).
+
+14. Run the Helios launch script to verify ports:
+    .\helios-launch.ps1
+
+────────────────────────────────────────────
+5. Verification & Monitoring
+────────────────────────────────────────────
+
+15. Open a browser and verify Prometheus targets:
+    http://localhost:9090/targets
+
+16. Open Grafana:
+    http://localhost:3000
+
+17. Load the “Helios Ultima” dashboard for live monitoring.
+
+────────────────────────────────────────────
+Inventory – Active Endpoints
+────────────────────────────────────────────
+
+Fan Metrics Exporter:
+http://localhost:8005/metrics
+
+GPU Exporter:
+http://localhost:9835/metrics
+
+CPU / Windows Exporter:
+http://localhost:9182/metrics
+
+ML Static Metrics Exporter:
+http://localhost:8000/metrics
+
+ML Predicted Metrics Exporter:
+http://localhost:8010/metrics
+
+Prometheus Targets:
+http://localhost:9090/targets
+
+Grafana Dashboard:
+http://localhost:3000/dashboards
+
+Prometheus Alerts:
+http://localhost:9090/alerts
+
+────────────────────────────────────────────
+End of Manual
+────────────────────────────────────────────

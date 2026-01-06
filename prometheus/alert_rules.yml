@@ -1,0 +1,99 @@
+groups:
+  - name: Helios_System_Health
+    interval: 30s
+    rules:
+      - alert: HighCPUUsage
+        expr: windows_cpu_time_total{mode="user"} > 80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU Usage detected"
+          description: "CPU usage exceeded 80% for over 2 minutes."
+
+      - alert: GPUMetricsMissing
+        expr: up{job="gpu_exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "GPU Exporter Down"
+          description: "No data received from GPU Exporter for more than 1 minute."
+
+      - alert: FanTelemetryDown
+        expr: up{job="helios_bridge"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "CSV Bridge Down"
+          description: "Helios CSV Bridge (fan telemetry) not responding."
+
+  - name: Helios_ML_Predictions
+    interval: 15s
+    rules:
+      - alert: HighForecastError
+        expr: forecast_rmse > 0.5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Forecast RMSE too high"
+          description: "The model RMSE exceeded 0.5, indicating prediction instability."
+
+      - alert: ModelNotTrained
+        expr: forecast_training_status == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Model Untrained"
+          description: "Forecast model is not trained. Training required to resume predictions."
+
+      - alert: PredictionStale
+        expr: time() - forecast_predictions_created > 120
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Stale Predictions"
+          description: "No new predictions generated in the last 2 minutes."
+
+      - alert: LatencyTooHigh
+        expr: histogram_quantile(0.95, rate(forecast_prediction_latency_seconds_bucket[2m])) > 1.0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High Prediction Latency"
+          description: "The 95th percentile of model prediction latency exceeded 1 second."
+
+      - alert: LivePredictionExporterDown
+        expr: up{job="helios_live_predictions"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Live Prediction Exporter Offline"
+          description: "The Helios real-time prediction service (port 8010) is not responding."
+
+  - name: Helios_Service_Status
+    interval: 30s
+    rules:
+      - alert: PrometheusDown
+        expr: up{job="prometheus"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Prometheus Not Responding"
+          description: "The Prometheus service stopped responding."
+
+      - alert: AlertmanagerDown
+        expr: up{job="alertmanager"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Alertmanager Not Responding"
+          description: "Prometheus cannot reach the Alertmanager service on port 9093."

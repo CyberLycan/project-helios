@@ -1,0 +1,50 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+# 🔔 Alertmanager Integration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['host.docker.internal:9093']
+
+# 📜 Alert Rules
+rule_files:
+  - "alert_rules.yml"
+
+scrape_configs:
+  # Windows Exporter
+  - job_name: 'windows_exporter'
+    static_configs:
+      - targets: ['host.docker.internal:9182']
+
+  # GPU Exporter
+  - job_name: 'gpu_exporter'
+    static_configs:
+      - targets: ['host.docker.internal:9835']
+
+  # Helios CSV Bridge (fan + system telemetry)
+  - job_name: 'helios_bridge'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['host.docker.internal:8005']
+    scrape_interval: 30s
+
+  # Helios ARIMA Forecast Exporter (static summary)
+  - job_name: 'helios_forecast'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['host.docker.internal:8000']
+    scrape_interval: 30s
+
+  # Helios Live ML Predictions (real-time)
+  - job_name: 'helios_live_predictions'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['host.docker.internal:8010']
+    scrape_interval: 10s
+
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
